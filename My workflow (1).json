@@ -1,0 +1,144 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1gF8iY1rR8N8TMjUSbs-pTt9AbP7n7PFb9RqhM7HtNRI",
+          "mode": "list",
+          "cachedResultName": "ATTENDENCE (Responses)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1gF8iY1rR8N8TMjUSbs-pTt9AbP7n7PFb9RqhM7HtNRI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 687891268,
+          "mode": "list",
+          "cachedResultName": "Form Responses 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1gF8iY1rR8N8TMjUSbs-pTt9AbP7n7PFb9RqhM7HtNRI/edit#gid=687891268"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        -496,
+        16
+      ],
+      "id": "214d57e6-16b1-4207-a37b-6e4c33eadd01",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "C8SUbGvL32Lv3xpO",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "6b89b2fb-32b7-4473-aaeb-4e259430dd8e",
+              "leftValue": "={{ $json.STATUS }}",
+              "rightValue": "PRESENT",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -272,
+        16
+      ],
+      "id": "8699abd3-fd98-4cb3-baba-e257541a4e54",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json['Email Address'] }}",
+        "subject": "Attendance status",
+        "emailType": "text",
+        "message": "your attendance has been marked PRESENT  ",
+        "options": {
+          "senderName": "keerthi reddy"
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -16,
+        0
+      ],
+      "id": "990ef6df-b1a0-46d7-b815-5b0dee0cbcb1",
+      "name": "Send a message",
+      "webhookId": "69ddd6ef-39f7-4ff2-a653-8d35f0b13135",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "1MeqXlvkJx3RkMm4",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "41b8cf67-9e18-4515-99d7-153a2e99b540",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "ec790508dc85ee2836094ceb277ab2e42cffd0cc4f293b545188912e80645559"
+  },
+  "id": "0vpxtAdgRgRGAtzf",
+  "tags": []
+}
